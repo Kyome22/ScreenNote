@@ -57,16 +57,25 @@ function, with `send(_:)` calling `reduce` then forwarding to a parent-provided 
 This is the only way views mutate state. When adding a new screen, create a `Store` in
 `Model/Stores/`, define its `Action`, and pair it with a SwiftUI `View` that calls `store.send(...)`.
 
+Actions are named after the event, not the SwiftUI modifier that fires them: `.viewAppeared(String)` /
+`.viewDisappeared` for the view lifecycle, `.xxxButtonTapped`, `.xxxToggleSwitched(Bool)`,
+`.xxxPickerSelected(T)`, `.xxxChanged(T)`, and `.xxxResponse(...)` for async results.
+
 ### Cross-cutting state
 
 Global app state flows through `AppStateClient` (an `AllocatedUnfairLock<AppState>`). Async
 streams in `AppState` are produced by services and consumed by stores via `for await` loops
-launched inside `reduce(.task)`. Canvas state, canvas visibility, and shortcut settings/commands
+launched inside `reduce(.viewAppeared)` and cancelled in `reduce(.viewDisappeared)`. Canvas state, canvas visibility, and shortcut settings/commands
 all flow through these streams.
 
 `AppDependencies.shared` is the live singleton injected through the `\.appDependencies` SwiftUI
 environment value; tests construct one via `AppDependencies.testDependencies(...)`, overriding
 only the clients they care about.
+
+### Debug flags
+
+In Debug builds, the `RESET_USER_DEFAULTS` and `SHOW_ALL_DATA` environment variables (value `YES`)
+reset or dump UserDefaults on launch. Both are in the `ScreenNote` scheme, disabled by default.
 
 ## Code Conventions
 
