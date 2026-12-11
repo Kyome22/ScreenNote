@@ -13,13 +13,9 @@ Swift 6.2 (with `ExistentialAny` upcoming feature enabled).
 The app shell lives in `ScreenNote.xcodeproj` (source under `ScreenNote/`) and embeds the local Swift
 Package `LocalPackage/`, which contains essentially all source code.
 
-Fast loop (package only):
-
-```
-cd LocalPackage && swift build && swift test
-```
-
-Full build/tests through Xcode:
+Build and test through the Xcode build system; do not use `swift build` / `swift test`.
+String Catalog and Asset Catalog resources in `UserInterface` are only handled correctly by Xcode,
+and code that reads `Bundle.main` (e.g. `LogService`) expects the app or xctest bundle.
 
 ```
 xcodebuild build -project ScreenNote.xcodeproj -scheme ScreenNote -destination 'platform=macOS,arch=arm64'
