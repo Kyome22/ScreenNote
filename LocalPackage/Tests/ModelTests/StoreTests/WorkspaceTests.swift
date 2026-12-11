@@ -22,16 +22,16 @@ struct WorkspaceTests {
     }
 
     @MainActor @Test
-    func send_task_observes_canvas_state_stream() async {
+    func send_viewAppeared_observes_canvas_state_stream() async {
         let (store, appStateLock) = makeStore()
-        await store.send(.task("WorkspaceView"))
+        await store.send(.viewAppeared("WorkspaceView"))
         appStateLock.withLock { appState in
             var state = appState.canvasState.latestValue!
             state.objectType = .arrow
             appState.canvasState.send(state)
         }
         #expect(await waitUntil { store.canvasState.objectType == .arrow })
-        await store.send(.onDisappear)
+        await store.send(.viewDisappeared)
     }
 
     @MainActor @Test
@@ -53,7 +53,7 @@ struct WorkspaceTests {
     @MainActor @Test
     func send_inputTextSubmitted_ends_editing_with_typed_text() async {
         let (store, appStateLock) = makeStore()
-        await store.send(.task("WorkspaceView"))
+        await store.send(.viewAppeared("WorkspaceView"))
         await store.send(.objectTypeSelected(.text))
         await store.send(.dragBegan(CGPoint(x: 100, y: 100)))
         await store.send(.dragEnded(CGPoint(x: 100, y: 100), CGPoint(x: 100, y: 100)))
@@ -63,13 +63,13 @@ struct WorkspaceTests {
         let state = appStateLock.withLock(\.canvasState.latestValue)
         #expect(state?.objects.first?.text == "memo")
         #expect(state?.inputTextProperties == nil)
-        await store.send(.onDisappear)
+        await store.send(.viewDisappeared)
     }
 
     @MainActor @Test
     func stream_sync_prefills_inputText_when_editing_existing_text() async {
         let (store, appStateLock) = makeStore()
-        await store.send(.task("WorkspaceView"))
+        await store.send(.viewAppeared("WorkspaceView"))
         appStateLock.withLock { appState in
             var state = appState.canvasState.latestValue!
             state.inputTextProperties = InputTextProperties(
@@ -80,7 +80,7 @@ struct WorkspaceTests {
             appState.canvasState.send(state)
         }
         #expect(await waitUntil { store.inputText == "hello" })
-        await store.send(.onDisappear)
+        await store.send(.viewDisappeared)
     }
 
     @MainActor @Test(arguments: PopoverButton.allCases)
@@ -94,7 +94,7 @@ struct WorkspaceTests {
     @MainActor @Test
     func disabled_flags_derive_from_canvas_state() async {
         let (store, appStateLock) = makeStore()
-        await store.send(.task("WorkspaceView"))
+        await store.send(.viewAppeared("WorkspaceView"))
         #expect(store.disabledWhileInputtingText == false)
         #expect(store.disabledEditObject == true)
         appStateLock.withLock { appState in
@@ -111,7 +111,7 @@ struct WorkspaceTests {
             appState.canvasState.send(state)
         }
         #expect(await waitUntil { store.disabledEditObject == false })
-        await store.send(.onDisappear)
+        await store.send(.viewDisappeared)
     }
 
     @MainActor @Test

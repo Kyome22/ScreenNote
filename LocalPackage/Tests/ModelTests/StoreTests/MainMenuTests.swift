@@ -12,22 +12,22 @@ struct MainMenuTests {
         let store = MainMenu(.testDependencies(appStateClient: .testDependency(appStateLock)))
         await store.send(.canvasVisibilityButtonTapped)
         #expect(appStateLock.withLock(\.canvasVisibility.latestValue) == .visible)
-        await store.send(.task("MainMenuView"))
+        await store.send(.viewAppeared("MainMenuView"))
         await store.send(.canvasVisibilityButtonTapped)
         #expect(appStateLock.withLock(\.canvasVisibility.latestValue) == .hidden)
-        await store.send(.onDisappear)
+        await store.send(.viewDisappeared)
     }
 
     @MainActor @Test
-    func send_task_reflects_latest_canvas_visibility_and_observes_stream() async {
+    func send_viewAppeared_reflects_latest_canvas_visibility_and_observes_stream() async {
         let appStateLock = AllocatedUnfairLock<AppState>(initialState: .init())
         appStateLock.withLock { $0.canvasVisibility.send(.visible) }
         let store = MainMenu(.testDependencies(appStateClient: .testDependency(appStateLock)))
-        await store.send(.task("MainMenuView"))
+        await store.send(.viewAppeared("MainMenuView"))
         #expect(store.canvasVisibility == .visible)
         appStateLock.withLock { $0.canvasVisibility.send(.hidden) }
         #expect(await waitUntil { store.canvasVisibility == .hidden })
-        await store.send(.onDisappear)
+        await store.send(.viewDisappeared)
     }
 
     @MainActor @Test

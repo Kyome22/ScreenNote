@@ -44,7 +44,7 @@ public final class CanvasSettings: Composable {
 
     public func reduce(_ action: Action) async {
         switch action {
-        case let .task(screenName):
+        case let .viewAppeared(screenName):
             logService.notice(.screenView(name: screenName))
 
         case let .clearAllObjectsToggleSwitched(isOn):
@@ -81,7 +81,7 @@ public final class CanvasSettings: Composable {
     }
 
     public enum Action: Sendable {
-        case task(String)
+        case viewAppeared(String)
         case clearAllObjectsToggleSwitched(Bool)
         case defaultObjectTypePickerSelected(ObjectType)
         case defaultColorButtonTapped
