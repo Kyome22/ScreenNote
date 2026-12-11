@@ -11,7 +11,7 @@ public struct AppDependencies: Sendable {
     public var userDefaultsClient = UserDefaultsClient.liveValue
     public var windowSceneMessengerClient = WindowSceneMessengerClient.liveValue
 
-    public static let shared = AppDependencies()
+    static let shared = AppDependencies()
 }
 
 extension EnvironmentValues {

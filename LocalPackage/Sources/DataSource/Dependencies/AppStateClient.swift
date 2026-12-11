@@ -3,7 +3,7 @@ import AllocatedUnfairLock
 public struct AppStateClient: DependencyClient {
     private let lock: AllocatedUnfairLock<AppState>
 
-    init(lock: AllocatedUnfairLock<AppState>) {
+    private init(lock: AllocatedUnfairLock<AppState>) {
         self.lock = lock
     }
 

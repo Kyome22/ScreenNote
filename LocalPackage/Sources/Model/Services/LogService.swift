@@ -1,5 +1,5 @@
-import Foundation
 import DataSource
+import Foundation
 import Logging
 
 struct LogService {
@@ -7,12 +7,8 @@ struct LogService {
     private let loggingSystemClient: LoggingSystemClient
 
     init(_ appDependencies: AppDependencies) {
-        appStateClient = appDependencies.appStateClient
-        loggingSystemClient = appDependencies.loggingSystemClient
-    }
-
-    private var loggerLabel: String {
-        Bundle.main.bundleIdentifier ?? ProcessInfo.processInfo.processName
+        self.appStateClient = appDependencies.appStateClient
+        self.loggingSystemClient = appDependencies.loggingSystemClient
     }
 
     func bootstrap() {
@@ -34,7 +30,7 @@ struct LogService {
         function: String = #function,
         line: UInt = #line
     ) {
-        Logger(label: loggerLabel).notice(
+        Logger(label: Bundle.main.bundleIdentifier!).notice(
             event.message,
             metadata: event.metadata,
             source: source(),
@@ -51,7 +47,7 @@ struct LogService {
         function: String = #function,
         line: UInt = #line
     ) {
-        Logger(label: loggerLabel).error(
+        Logger(label: Bundle.main.bundleIdentifier!).error(
             event.message,
             metadata: event.metadata,
             source: source(),
@@ -68,7 +64,7 @@ struct LogService {
         function: String = #function,
         line: UInt = #line
     ) {
-        Logger(label: loggerLabel).critical(
+        Logger(label: Bundle.main.bundleIdentifier!).critical(
             event.message,
             metadata: event.metadata,
             source: source(),
