@@ -56,21 +56,4 @@ struct LogService {
             line: line
         )
     }
-
-    nonisolated func critical(
-        _ event: CriticalEvent,
-        source: @autoclosure () -> String? = nil,
-        file: String = #fileID,
-        function: String = #function,
-        line: UInt = #line
-    ) {
-        Logger(label: Bundle.main.bundleIdentifier!).critical(
-            event.message,
-            metadata: event.metadata,
-            source: source(),
-            file: file,
-            function: function,
-            line: line
-        )
-    }
 }
