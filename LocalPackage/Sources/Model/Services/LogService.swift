@@ -11,6 +11,10 @@ struct LogService {
         self.loggingSystemClient = appDependencies.loggingSystemClient
     }
 
+    private var loggerLabel: String {
+        Bundle.main.bundleIdentifier ?? ProcessInfo.processInfo.processName
+    }
+
     func bootstrap() {
         guard !appStateClient.withLock(\.hasAlreadyBootstrap) else {
             return
@@ -30,7 +34,7 @@ struct LogService {
         function: String = #function,
         line: UInt = #line
     ) {
-        Logger(label: Bundle.main.bundleIdentifier!).notice(
+        Logger(label: loggerLabel).notice(
             event.message,
             metadata: event.metadata,
             source: source(),
@@ -47,7 +51,7 @@ struct LogService {
         function: String = #function,
         line: UInt = #line
     ) {
-        Logger(label: Bundle.main.bundleIdentifier!).error(
+        Logger(label: loggerLabel).error(
             event.message,
             metadata: event.metadata,
             source: source(),
@@ -64,7 +68,7 @@ struct LogService {
         function: String = #function,
         line: UInt = #line
     ) {
-        Logger(label: Bundle.main.bundleIdentifier!).critical(
+        Logger(label: loggerLabel).critical(
             event.message,
             metadata: event.metadata,
             source: source(),
