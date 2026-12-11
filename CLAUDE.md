@@ -13,18 +13,23 @@ Swift 6.2 (with `ExistentialAny` upcoming feature enabled).
 The app shell lives in `ScreenNote.xcodeproj` (source under `ScreenNote/`) and embeds the local Swift
 Package `LocalPackage/`, which contains essentially all source code.
 
-Build and test through the Xcode build system; do not use `swift build` / `swift test`.
-String Catalog and Asset Catalog resources in `UserInterface` are only handled correctly by Xcode,
-and code that reads `Bundle.main` (e.g. `LogService`) expects the app or xctest bundle.
+The `xcode` MCP tools (`mcp__xcode__BuildProject`, `mcp__xcode__RunAllTests`, etc.) are the
+preferred way to build and run tests — fall back to `xcodebuild` only when MCP is unavailable.
+Do not use `swift build` / `swift test`: String Catalog and Asset Catalog resources in
+`UserInterface` are only handled correctly by Xcode's build system, and code that reads
+`Bundle.main` (e.g. `LogService`) expects the app or xctest bundle.
+
+On the `xcodebuild` fallback, run tests from `LocalPackage/` with the `LocalPackage-Package` scheme.
+SwiftPM generates that scheme for the package, so it is not listed at the repository root — from
+there the equivalent is the `ScreenNote` scheme and its `UnitTest.xctestplan`.
 
 ```
 xcodebuild build -project ScreenNote.xcodeproj -scheme ScreenNote -destination 'platform=macOS,arch=arm64'
-xcodebuild test  -project ScreenNote.xcodeproj -scheme ScreenNote -destination 'platform=macOS,arch=arm64'
+cd LocalPackage && xcodebuild test -scheme LocalPackage-Package -destination 'platform=macOS,arch=arm64'
 ```
 
 Tests live only in the SPM package (`DataSourceTests`, `ModelTests`) and use Swift Testing
-(`@Test`, `#expect`), run via the `ScreenNote` scheme's `UnitTest.xctestplan`. There are no UI
-tests and no linter configured.
+(`@Test`, `#expect`). There are no UI tests and no linter configured.
 
 ## Architecture (LUCA)
 
