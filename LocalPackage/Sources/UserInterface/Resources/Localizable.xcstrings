@@ -1826,49 +1826,49 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auswahl-Werkzeug: S"
+            "value" : "Auswahl-Werkzeug: S / V"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select Tool: S"
+            "value" : "Select Tool: S / V"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Herramienta selección: S"
+            "value" : "Herramienta selección: S / V"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Outil sélection : S"
+            "value" : "Outil sélection : S / V"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択ツール: S"
+            "value" : "選択ツール: S / V"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "선택 도구: S"
+            "value" : "선택 도구: S / V"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择工具: S"
+            "value" : "选择工具: S / V"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選取工具: S"
+            "value" : "選取工具: S / V"
           }
         }
       }

@@ -51,6 +51,9 @@ struct VerticalToolBar: View {
                 }
             }
             VStack(alignment: .leading, spacing: 8) {
+                DummyButton(key: "v", modifiers: []) {
+                    await store.send(.objectTypeSelected(.select))
+                }
                 DummyButton(key: "a", modifiers: .command) {
                     await store.send(.selectAllButtonTapped)
                 }
