@@ -40,6 +40,7 @@ let package = Package(
             dependencies: [
                 .product(name: "AllocatedUnfairLock", package: "AllocatedUnfairLock"),
                 .product(name: "AsyncAlgorithms", package: "swift-async-algorithms"),
+                .product(name: "DeviceModel", package: "DeviceModel"),
                 .product(name: "Logging", package: "swift-log"),
                 .product(name: "SceneMessenger", package: "SceneMessenger"),
                 .product(name: "SpiceKey", package: "SpiceKey"),
@@ -50,7 +51,6 @@ let package = Package(
             name: "Model",
             dependencies: [
                 "DataSource",
-                .product(name: "DeviceModel", package: "DeviceModel"),
             ],
             swiftSettings: swiftSettings
         ),

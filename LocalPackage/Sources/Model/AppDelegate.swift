@@ -1,19 +1,19 @@
 import AppKit
 import DataSource
-import DeviceModel
 
 public final class AppDelegate: NSObject, NSApplicationDelegate {
     private let appDependencies = AppDependencies.shared
 
     public func applicationDidFinishLaunching(_ notification: Notification) {
         let appStateClient = appDependencies.appStateClient
+        let environmentInfo = EnvironmentInfo(
+            appName: Bundle.main.bundleDisplayName,
+            appVersion: Bundle.main.bundleVersion,
+            deviceName: appDependencies.deviceModelClient.current()?.name ?? "Unknown",
+            systemVersion: ProcessInfo.systemVersion
+        )
         appStateClient.withLock {
-            $0.environmentInfo = .init(
-                appName: Bundle.main.bundleDisplayName,
-                appVersion: Bundle.main.bundleVersion,
-                deviceName: DeviceModel.current()?.name ?? "Unknown",
-                systemVersion: ProcessInfo.systemVersion
-            )
+            $0.environmentInfo = environmentInfo
             $0.subscriptionGroupID = Bundle.main.subscriptionGroupID
         }
         let logService = LogService(appDependencies)
