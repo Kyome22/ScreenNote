@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		1C85B3412FF3A42000C2CA98 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C85B3402FF3A42000C2CA98 /* StoreKit.framework */; };
-		1D72665DA73CBB5FF4E345D3 /* UnitTest.xctestplan in Resources */ = {isa = PBXBuildFile; fileRef = 2F5EC76BC20720D85FFC4CBE /* UnitTest.xctestplan */; };
 		2E1DD8FF915C5C1CAC33C26A /* UserInterface in Frameworks */ = {isa = PBXBuildFile; productRef = A7FF690EE17E89589FC79C10 /* UserInterface */; };
 /* End PBXBuildFile section */
 
@@ -148,7 +147,6 @@
 		19D0746C276E9068C4B6FE7D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
-				1D72665DA73CBB5FF4E345D3 /* UnitTest.xctestplan in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */
