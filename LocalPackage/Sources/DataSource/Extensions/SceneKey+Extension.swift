@@ -1,6 +1,6 @@
-import WindowSceneKit
+import SceneMessenger
 
-extension WindowSceneKey where Payload == Void {
+extension SceneKey {
     public static var triggerMethodPanel: Self { .init("triggerMethodPanel") }
     public static var workspacePanel: Self { .init("workspacePanel") }
 }

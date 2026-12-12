@@ -1,6 +1,5 @@
 import AllocatedUnfairLock
 import Testing
-import WindowSceneKit
 
 @testable import DataSource
 @testable import Model
@@ -15,11 +14,12 @@ struct PanelServiceTests {
             nsAppClient: testDependency(of: NSAppClient.self) {
                 $0.activate = onActivate
             },
+            sceneMessengerClient: testDependency(of: SceneMessengerClient.self) {
+                $0.open = { key in onRequest("open|\(key.id)") }
+                $0.close = { key in onRequest("close|\(key.id)") }
+            },
             userDefaultsClient: testDependency(of: UserDefaultsClient.self) {
                 $0.bool = { _ in showsTriggerMethod }
-            },
-            windowSceneMessengerClient: testDependency(of: WindowSceneMessengerClient.self) {
-                $0.request = { action, key in onRequest("\(action)|\(key.id)") }
             }
         ))
     }

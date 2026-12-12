@@ -31,8 +31,8 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-log.git", exact: "1.17.2"),
         .package(url: "https://github.com/Kyome22/AllocatedUnfairLock.git", exact: "1.0.0"),
         .package(url: "https://github.com/Kyome22/DeviceModel.git", exact: "1.2.0"),
+        .package(url: "https://github.com/Kyome22/SceneMessenger.git", exact: "4.0.0"),
         .package(url: "https://github.com/Kyome22/SpiceKey.git", exact: "6.0.1"),
-        .package(url: "https://github.com/Kyome22/WindowSceneKit.git", exact: "3.0.0"),
     ],
     targets: [
         .target(
@@ -41,8 +41,8 @@ let package = Package(
                 .product(name: "AllocatedUnfairLock", package: "AllocatedUnfairLock"),
                 .product(name: "AsyncAlgorithms", package: "swift-async-algorithms"),
                 .product(name: "Logging", package: "swift-log"),
+                .product(name: "SceneMessenger", package: "SceneMessenger"),
                 .product(name: "SpiceKey", package: "SpiceKey"),
-                .product(name: "WindowSceneKit", package: "WindowSceneKit"),
             ],
             swiftSettings: swiftSettings
         ),
