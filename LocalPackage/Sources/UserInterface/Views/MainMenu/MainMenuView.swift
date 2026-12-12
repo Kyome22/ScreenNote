@@ -3,6 +3,7 @@ import Model
 import SwiftUI
 
 struct MainMenuView: View {
+    @Environment(\.openSettings) private var openSettings
     @StateObject var store: MainMenu
 
     var body: some View {
@@ -15,12 +16,13 @@ struct MainMenuView: View {
                 Text(store.canvasVisibility.label)
             }
             Divider()
-            SettingsLink {
+            Button {
+                Task {
+                    await store.send(.settingsButtonTapped(.init { openSettings() }))
+                }
+            } label: {
                 Text("settings", bundle: .module)
             }
-            .buttonStyle(.preAction {
-                await store.send(.settingsLinkPreActionTriggered)
-            })
             Divider()
             Button {
                 Task {

@@ -53,8 +53,9 @@ public final class MainMenu: Composable {
         case .canvasVisibilityButtonTapped:
             appStateClient.send(\.canvasVisibility, canvasVisibility.toggled)
 
-        case .settingsLinkPreActionTriggered:
+        case let .settingsButtonTapped(openSettings):
             nsAppClient.activate(true)
+            openSettings()
 
         case .aboutButtonTapped:
             nsAppClient.activate(true)
@@ -72,7 +73,7 @@ public final class MainMenu: Composable {
         case viewAppeared(String)
         case viewDisappeared
         case canvasVisibilityButtonTapped
-        case settingsLinkPreActionTriggered
+        case settingsButtonTapped(OpenSettingsActionWrapper)
         case aboutButtonTapped
         case reportIssueButtonTapped(IssueReportContent)
         case quitButtonTapped
