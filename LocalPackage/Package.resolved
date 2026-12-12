@@ -1,5 +1,5 @@
 {
-  "originHash" : "62ec6bd4aa8e0de51af3080fed643521859a384c0160ab7520a2f1e4e1105b3c",
+  "originHash" : "4b020d3f9e896b101428ab8a003baaad0903b2a5bf5393b5a38199dfda563396",
   "pins" : [
     {
       "identity" : "allocatedunfairlock",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Kyome22/DeviceModel.git",
       "state" : {
-        "revision" : "558269eb9cc69d2e5ab5a331e82c10452b15a9af",
-        "version" : "1.2.0"
+        "revision" : "c4aceeb1056ac2280fd596ac8e7c86bd66a4d61c",
+        "version" : "2.0.2"
       }
     },
     {
@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-log.git",
       "state" : {
-        "revision" : "c7413d967b97aae67c46452bf7645bdb7b200e8e",
-        "version" : "1.17.2"
+        "revision" : "a8e21d20ba39cdcbd148faf0ea78c7c28206449c",
+        "version" : "1.18.0"
       }
     }
   ],
