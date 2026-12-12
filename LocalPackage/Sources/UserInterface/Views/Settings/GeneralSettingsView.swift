@@ -29,34 +29,28 @@ struct GeneralSettingsView: View {
                         Text(modifierFlag.label).tag(modifierFlag)
                     }
                 } label: {
-                    Label {
-                        Text("modifierKey", bundle: .module)
-                    } icon: {
-                        Image(systemName: "circle")
-                            .foregroundStyle(Color.clear)
-                    }
+                    Text("modifierKey", bundle: .module)
                 }
                 .pickerStyle(.menu)
 
-                Slider(value: $store.longPressDuration, in: 0.5 ... 1.5) {
-                    Label {
+                if store.triggerMethod == .longPressKey {
+                    LabeledContent {
+                        Slider(value: $store.longPressDuration, in: 0.5 ... 1.5) {
+                            Text("longPressDuration", bundle: .module)
+                        } onEditingChanged: { editing in
+                            Task {
+                                await store.send(.longPressDurationChanged(editing))
+                            }
+                        }
+                        .labelsHidden()
+                    } label: {
                         Text("longPressDuration", bundle: .module)
-                    } icon: {
-                        Image(systemName: "circle")
-                            .foregroundStyle(Color.clear)
-                    }
-                } minimumValueLabel: {
-                    Text(verbatim: "")
-                        .foregroundStyle(.clear)
-                } maximumValueLabel: {
-                    Text("\(store.longPressDuration)s", bundle: .module)
-                        .monospaced()
-                } onEditingChanged: { editing in
-                    Task {
-                        await store.send(.longPressDurationChanged(editing))
+                        Text("\(store.longPressDuration)s", bundle: .module)
+                            .monospacedDigit()
                     }
                 }
-                .disabled(store.triggerMethod != .longPressKey)
+            } header: {
+                Text("shortcut", bundle: .module)
             }
 
             Section {
@@ -71,33 +65,31 @@ struct GeneralSettingsView: View {
                     Text("toolBarPosition", bundle: .module)
                 }
                 .pickerStyle(.menu)
+            } header: {
+                Text("toolBar", bundle: .module)
             }
 
             Section {
-                LabeledContent {
-                    Toggle(isOn: Binding(
-                        get: { store.launchesAtLogin },
-                        asyncSet: { await store.send(.launchAtLoginToggleSwitched($0)) }
-                    )) {
-                        Text("launchAtLogin", bundle: .module)
-                    }
-                } label: {
-                    Text("launch", bundle: .module)
+                Toggle(isOn: Binding(
+                    get: { store.launchesAtLogin },
+                    asyncSet: { await store.send(.launchAtLoginToggleSwitched($0)) }
+                )) {
+                    Text("launchAtLogin", bundle: .module)
                 }
 
-                LabeledContent {
-                    Toggle(isOn: Binding(
-                        get: { store.showsTriggerMethod },
-                        asyncSet: { await store.send(.showTriggerMethodToggleSwitched($0)) }
-                    )) {
-                        Text("showTriggerMethod", bundle: .module)
-                    }
-                } label: {
-                    Text("introduction", bundle: .module)
+                Toggle(isOn: Binding(
+                    get: { store.showsTriggerMethod },
+                    asyncSet: { await store.send(.showTriggerMethodToggleSwitched($0)) }
+                )) {
+                    Text("showTriggerMethod", bundle: .module)
                 }
+            } header: {
+                Text("launch", bundle: .module)
             }
         }
         .formStyle(.grouped)
+        .animation(.default, value: store.triggerMethod)
+        .frame(height: 470)
         .task {
             await store.send(.viewAppeared(String(describing: Self.self)))
         }

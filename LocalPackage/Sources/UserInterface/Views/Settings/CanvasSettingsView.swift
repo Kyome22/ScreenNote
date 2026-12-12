@@ -10,15 +10,11 @@ struct CanvasSettingsView: View {
     var body: some View {
         Form {
             Section {
-                LabeledContent {
-                    Toggle(isOn: Binding(
-                        get: { store.clearAllObjects },
-                        asyncSet: { await store.send(.clearAllObjectsToggleSwitched($0)) }
-                    )) {
-                        Text("clearAllObjects", bundle: .module)
-                    }
-                } label: {
-                    Text("canvas", bundle: .module)
+                Toggle(isOn: Binding(
+                    get: { store.clearAllObjects },
+                    asyncSet: { await store.send(.clearAllObjectsToggleSwitched($0)) }
+                )) {
+                    Text("clearAllObjects", bundle: .module)
                 }
 
                 Picker(selection: Binding<ObjectType>(
@@ -38,9 +34,7 @@ struct CanvasSettingsView: View {
                     Text("defaultObjectType", bundle: .module)
                 }
                 .pickerStyle(.menu)
-            }
 
-            Section {
                 LabeledContent {
                     Button {
                         Task {
@@ -59,41 +53,48 @@ struct CanvasSettingsView: View {
                     Text("defaultColor", bundle: .module)
                 }
 
-                Slider(value: $store.defaultOpacity, in: 0.2 ... 1.0) {
-                    Text("defaultOpacity", bundle: .module)
-                } minimumValueLabel: {
-                    Text(String(format: "%4.1f", store.defaultOpacity))
-                        .monospaced()
-                } maximumValueLabel: {
-                    Text(Image(systemName: "checkerboard.rectangle"))
-                        .foregroundStyle(Color.primary.opacity(store.defaultOpacity))
-                } onEditingChanged: { editing in
-                    Task {
-                        await store.send(.defaultOpacityChanged(editing))
+                LabeledContent {
+                    HStack(spacing: 8) {
+                        Slider(value: $store.defaultOpacity, in: 0.2 ... 1.0) {
+                            Text("defaultOpacity", bundle: .module)
+                        } onEditingChanged: { editing in
+                            Task {
+                                await store.send(.defaultOpacityChanged(editing))
+                            }
+                        }
+                        .labelsHidden()
+                        Image(systemName: "checkerboard.rectangle")
+                            .foregroundStyle(Color.primary.opacity(store.defaultOpacity))
+                            .frame(width: 20, height: 20)
                     }
+                } label: {
+                    Text("defaultOpacity", bundle: .module)
+                    Text(verbatim: String(format: "%.1f", store.defaultOpacity))
+                        .monospacedDigit()
                 }
 
-                HStack(spacing: 2) {
-                    Slider(value: $store.defaultLineWidth, in: 1 ... 20) {
-                        Text("defaultLineWidth", bundle: .module)
-                    } minimumValueLabel: {
-                        Text(String(format: "%4.1f", store.defaultLineWidth))
-                            .monospaced()
-                    } maximumValueLabel: {
-                        Text(verbatim: "")
-                            .foregroundStyle(.clear)
-                    } onEditingChanged: { editing in
-                        Task {
-                            await store.send(.defaultLineWidthChanged(editing))
+                LabeledContent {
+                    HStack(spacing: 8) {
+                        Slider(value: $store.defaultLineWidth, in: 1 ... 20) {
+                            Text("defaultLineWidth", bundle: .module)
+                        } onEditingChanged: { editing in
+                            Task {
+                                await store.send(.defaultLineWidthChanged(editing))
+                            }
                         }
+                        .labelsHidden()
+                        RoundedRectangle(cornerRadius: 2)
+                            .foregroundStyle(Color.secondary)
+                            .frame(width: 20, height: store.defaultLineWidth)
+                            .frame(height: 20)
                     }
-                    Color.clear.frame(width: 16, height: 20)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 2)
-                                .frame(height: store.defaultLineWidth)
-                                .foregroundStyle(Color.secondary)
-                        )
+                } label: {
+                    Text("defaultLineWidth", bundle: .module)
+                    Text(verbatim: String(format: "%.1f", store.defaultLineWidth))
+                        .monospacedDigit()
                 }
+            } header: {
+                Text("object", bundle: .module)
             }
 
             Section {
@@ -117,19 +118,27 @@ struct CanvasSettingsView: View {
                     Text("backgroundColor", bundle: .module)
                 }
 
-                Slider(value: $store.backgroundOpacity, in: 0.02 ... 1.0) {
-                    Text("backgroundOpacity", bundle: .module)
-                } minimumValueLabel: {
-                    Text(String(format: "%4.2f", store.backgroundOpacity))
-                        .monospaced()
-                } maximumValueLabel: {
-                    Text(Image(systemName: "checkerboard.rectangle"))
-                        .foregroundStyle(Color.primary.opacity(store.backgroundOpacity))
-                } onEditingChanged: { editing in
-                    Task {
-                        await store.send(.backgroundOpacityChanged(editing))
+                LabeledContent {
+                    HStack(spacing: 8) {
+                        Slider(value: $store.backgroundOpacity, in: 0.02 ... 1.0) {
+                            Text("backgroundOpacity", bundle: .module)
+                        } onEditingChanged: { editing in
+                            Task {
+                                await store.send(.backgroundOpacityChanged(editing))
+                            }
+                        }
+                        .labelsHidden()
+                        Image(systemName: "checkerboard.rectangle")
+                            .foregroundStyle(Color.primary.opacity(store.backgroundOpacity))
+                            .frame(width: 20, height: 20)
                     }
+                } label: {
+                    Text("backgroundOpacity", bundle: .module)
+                    Text(verbatim: String(format: "%.2f", store.backgroundOpacity))
+                        .monospacedDigit()
                 }
+            } header: {
+                Text("background", bundle: .module)
             }
         }
         .formStyle(.grouped)
