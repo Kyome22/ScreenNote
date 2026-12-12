@@ -7,7 +7,7 @@ struct SettingsView: View {
     @State private var settingsTab = SettingsTabType.general
 
     var body: some View {
-        TabView(selection: $settingsTab) {
+        TabView(selection: $settingsTab.animation()) {
             GeneralSettingsView(store: .init(appDependencies))
                 .tabItem {
                     Label {
@@ -36,6 +36,7 @@ struct SettingsView: View {
                 }
                 .tag(SettingsTabType.donation)
         }
+        .frame(width: 480)
         .fixedSize()
         .accessibilityIdentifier("Settings")
     }

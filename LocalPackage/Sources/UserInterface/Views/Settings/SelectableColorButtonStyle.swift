@@ -10,7 +10,10 @@ struct SelectableColorButtonStyle: ButtonStyle {
             .foregroundStyle(color)
             .overlay(
                 RoundedRectangle(cornerRadius: 4)
-                    .strokeBorder(Color.accentColor.opacity(selection ? 0.6 : 0.0))
+                    .strokeBorder(
+                        selection ? Color.accentColor : Color.secondary,
+                        lineWidth: selection ? 2 : 1
+                    )
             )
             .opacity(configuration.isPressed ? 0.6 : 1.0)
     }
