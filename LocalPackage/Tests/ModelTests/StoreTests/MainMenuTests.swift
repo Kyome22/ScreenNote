@@ -31,15 +31,21 @@ struct MainMenuTests {
     }
 
     @MainActor @Test
-    func send_settingsLinkPreActionTriggered_activates_app() async {
-        let activated = AllocatedUnfairLock<[Bool]>(initialState: [])
+    func send_settingsButtonTapped_activates_app_and_opens_settings() async {
+        let callStack = AllocatedUnfairLock<[String]>(initialState: [])
         let store = MainMenu(.testDependencies(
             nsAppClient: testDependency(of: NSAppClient.self) {
-                $0.activate = { isOn in activated.withLock { $0.append(isOn) } }
+                $0.activate = { isOn in callStack.withLock { $0.append("activate: \(isOn)") } }
             }
         ))
-        await store.send(.settingsLinkPreActionTriggered)
-        #expect(activated.withLock(\.self) == [true])
+        let openSettings = OpenSettingsActionWrapper {
+            callStack.withLock { $0.append("openSettings") }
+        }
+        await store.send(.settingsButtonTapped(openSettings))
+        #expect(callStack.withLock(\.self) == [
+            "activate: true",
+            "openSettings",
+        ])
     }
 
     @MainActor @Test
