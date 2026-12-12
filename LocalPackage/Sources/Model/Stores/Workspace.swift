@@ -60,7 +60,7 @@ public final class Workspace: Composable {
 
     public func reduce(_ action: Action) async {
         switch action {
-        case let .task(screenName):
+        case let .viewAppeared(screenName):
             logService.notice(.screenView(name: screenName))
             if let latestValue = appStateClient.withLock(\.canvasState.latestValue) {
                 applyCanvasState(latestValue)
@@ -73,7 +73,7 @@ public final class Workspace: Composable {
                 }
             }
 
-        case .onDisappear:
+        case .viewDisappeared:
             task?.cancel()
             task = nil
 
@@ -173,8 +173,8 @@ public final class Workspace: Composable {
     }
 
     public enum Action: Sendable {
-        case task(String)
-        case onDisappear
+        case viewAppeared(String)
+        case viewDisappeared
         case dragBegan(CGPoint)
         case dragMoved(CGPoint, CGPoint)
         case dragEnded(CGPoint, CGPoint)

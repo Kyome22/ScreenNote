@@ -33,7 +33,7 @@ public final class MainMenu: Composable {
 
     public func reduce(_ action: Action) async {
         switch action {
-        case let .task(screenName):
+        case let .viewAppeared(screenName):
             logService.notice(.screenView(name: screenName))
             if let canvasVisibility = appStateClient.withLock(\.canvasVisibility.latestValue) {
                 self.canvasVisibility = canvasVisibility
@@ -46,7 +46,7 @@ public final class MainMenu: Composable {
                 }
             }
 
-        case .onDisappear:
+        case .viewDisappeared:
             task?.cancel()
             task = nil
 
@@ -69,8 +69,8 @@ public final class MainMenu: Composable {
     }
 
     public enum Action: Sendable {
-        case task(String)
-        case onDisappear
+        case viewAppeared(String)
+        case viewDisappeared
         case canvasVisibilityButtonTapped
         case settingsLinkPreActionTriggered
         case aboutButtonTapped

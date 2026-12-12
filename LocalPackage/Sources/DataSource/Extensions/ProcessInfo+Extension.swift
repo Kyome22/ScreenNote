@@ -3,7 +3,7 @@ import Foundation
 extension ProcessInfo {
     static var needsResetUserDefaults: Bool {
 #if DEBUG
-        Self.processInfo.arguments.contains("ResetUserDefaults")
+        Self.processInfo.environment["RESET_USER_DEFAULTS"] == "YES"
 #else
         false
 #endif
@@ -11,15 +11,7 @@ extension ProcessInfo {
 
     static var needsShowAllData: Bool {
 #if DEBUG
-        Self.processInfo.arguments.contains("ShowAllData")
-#else
-        false
-#endif
-    }
-
-    public static var isPreview: Bool {
-#if DEBUG
-        Self.processInfo.arguments.contains("IsPreview")
+        Self.processInfo.environment["SHOW_ALL_DATA"] == "YES"
 #else
         false
 #endif
