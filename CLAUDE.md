@@ -45,8 +45,9 @@ targets with strict layering:
   `AppDelegate`, e.g. canvas object editing and shortcut registration) and `Stores`
   (`@MainActor @Observable` view-models conforming to `Composable`). Also exposes
   `AppDependencies`, the bag of all dependency clients passed everywhere, plus the `AppDelegate`.
-- **`UserInterface`** — depends on `DataSource` + `Model`. Holds SwiftUI `Scenes`, `Views`, and the
-  AppKit panel bridge (`WorkspacePanelBridge`) that owns the overlay NSPanels. Localized strings
+- **`UserInterface`** — depends on `DataSource` + `Model`. Holds SwiftUI `Scenes` and `Views`. The overlay
+  NSPanels are presented by `WindowScene` from [SceneMessenger](https://github.com/Kyome22/SceneMessenger),
+  and `PanelService` opens and closes them through `SceneMessengerClient`. Localized strings
   and assets live in `UserInterface/Resources`.
 
 Never invert these dependencies (UI must not be imported by Model; Model must not be imported by DataSource).

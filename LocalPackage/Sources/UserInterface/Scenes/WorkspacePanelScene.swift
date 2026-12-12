@@ -1,16 +1,16 @@
 import DataSource
 import Model
+import SceneMessenger
 import SwiftUI
-import WindowSceneKit
 
 public struct WorkspacePanelScene: Scene {
     @Environment(\.appDependencies) private var appDependencies
-    @WindowState(.workspacePanel) private var isPresented = false
+    @SceneState(.workspacePanel) private var isPresented = false
 
     public init() {}
 
     public var body: some Scene {
-        WindowScene(isPresented: $isPresented, key: .workspacePanel) { _ in
+        WindowScene(isPresented: $isPresented) {
             WorkspacePanel(appDependencies) {
                 WorkspaceView(store: .init(appDependencies))
             }
