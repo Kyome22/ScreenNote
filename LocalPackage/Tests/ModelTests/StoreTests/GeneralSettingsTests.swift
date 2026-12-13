@@ -7,6 +7,21 @@ import Testing
 
 struct GeneralSettingsTests {
     @MainActor @Test
+    func send_viewAppeared_reloads_launch_at_login_changed_while_hidden() async {
+        let isEnabled = AllocatedUnfairLock(initialState: true)
+        let sut = GeneralSettings(.testDependencies(
+            smAppServiceClient: testDependency(of: SMAppServiceClient.self) {
+                $0.isEnabled = { isEnabled.withLock(\.self) }
+            }
+        ))
+        await sut.send(.viewAppeared("GeneralSettingsTests"))
+        #expect(sut.launchesAtLogin)
+        isEnabled.withLock { $0 = false }
+        await sut.send(.viewAppeared("GeneralSettingsTests"))
+        #expect(!sut.launchesAtLogin)
+    }
+
+    @MainActor @Test
     func send_triggerMethodPickerSelected_persists_and_registers_shortcut() async {
         let appState = AllocatedUnfairLock<AppState>(initialState: .init())
         let triggerMethod = AllocatedUnfairLock<Int>(initialState: TriggerMethod.longPressKey.rawValue)
