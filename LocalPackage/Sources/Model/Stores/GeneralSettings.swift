@@ -44,6 +44,7 @@ public final class GeneralSettings: Composable {
         switch action {
         case let .viewAppeared(screenName):
             logService.notice(.screenView(name: screenName))
+            launchesAtLogin = launchAtLoginRepository.isEnabled
 
         case let .triggerMethodPickerSelected(triggerMethod):
             self.triggerMethod = triggerMethod
