@@ -32,7 +32,7 @@ let package = Package(
         .package(url: "https://github.com/Kyome22/AllocatedUnfairLock.git", exact: "1.0.0"),
         .package(url: "https://github.com/Kyome22/DeviceModel.git", exact: "2.0.2"),
         .package(url: "https://github.com/Kyome22/SceneMessenger.git", exact: "4.0.0"),
-        .package(url: "https://github.com/Kyome22/SpiceKey.git", exact: "6.0.1"),
+        .package(url: "https://github.com/Kyome22/SpiceKey.git", exact: "6.0.2"),
     ],
     targets: [
         .target(
